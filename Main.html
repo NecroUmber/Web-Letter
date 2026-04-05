@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<audio autoplay loop>
+    <source src="congratulations.mp3" type="audio/mpeg">
+</audio>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo mucho</title>
+</head>
+<body>
+    <div class="cuadrado">
+        <h2>Eres mi coincidencia favorita</h2>
+
+        <p>Hola, la verdad no se como empezar esto, solo te quiero decir que aunque sea poco tiempo que nos llevamos conociendo, me has hecho sentir tantas cosas, y tan buenas que la verdad estoy muy enamorado de ti, también quería decirte que me gustas y mucho, eres una persona tan linda, amo todo de ti, desde tu personalidad, tu cuerpo tu cara, todo. Cada vez que no estas sufro porque no estas al lado mio, por que extraño tus besos, tu aroma, tu presencia.</p>
+
+        <p>Nunca e sentido esto, y estoy feliz de que lo sienta contigo, ya lo hemos hablado de la gran coincidencia de habernos conocido, y eso me hace sentir la persona mas afortunada del planeta, porque el solo hecho de pensar un día sin ti me pone triste. Haz traído muchos colores nuevos a mi vida y te quiero agradecerte realmente por eso, no importa donde estés, que estés haciendo o con quien estés, yo siempre, te amare completamente, yo siempre seguiré tus sueños, no importa lo raro o alocados que sean, siempre estaré para ti, en las buenas y en las malas, tratare de entenderte y hacerte la persona mas feliz del mundo y tan solo amarte, es lo único que quiero</p>
+
+        <p>Por ultimo quiero decir que tengo miedo, tengo miedo de perderte, de quizá poder hacerte daño en el futuro, y eso no me lo podría perdonar nunca, pero la vida es muy corta y yo quiero estar contigo, quiero que a pesar de todo esto, ser feliz junto a ti, ver un amanecer junto a ti, y amar junto a ti. Lentamente te haz hecho una de las razones de porque nunca dejo de intentar y seguir adelante, eres una persona muy importante para mi y siempre lo seras. Ya te lo e dicho, pero lo haría todo de nuevo, podría vivir esta vida contigo, todos los días iguales como los hemos vivido y nunca me cansaría de ti, porque te amo, realmente te amo.</p>
+
+
+    </div>
+    <canvas id="flores" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+    <script>
+        const canvas = document.getElementById('flores');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    
+        const flores = [];
+        const srcFlores = ['lirio.png', 'narciso.png', 'peonia.png'];
+    
+        srcFlores.forEach(src => {
+          const img = new Image();
+          img.src = src;
+          flores.push(img);
+        });
+    
+        let particulas = [];
+        for (let i = 0; i < 35; i++) {
+          particulas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 50 + 30,
+            speed: Math.random() * 1.5 + 0.5,
+            swing: Math.random() * 2 - 1,
+            img: flores[Math.floor(Math.random() * flores.length)],
+            opacity: Math.random() * 0.5 + 0.5,
+            rotacion: Math.random() * Math.PI * 2
+          });
+        }
+    
+        function animar() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particulas.forEach(p => {
+            ctx.globalAlpha = p.opacity;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotacion);
+            ctx.drawImage(p.img, -p.size/2, -p.size/2, p.size, p.size);
+            ctx.restore();
+            p.y += p.speed;
+            p.x += Math.sin(p.y * 0.02) * p.swing;
+            p.rotacion += 0.01;
+            if (p.y > canvas.height + 60) {
+              p.y = -60;
+              p.x = Math.random() * canvas.width;
+            }
+          });
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(animar);
+        }
+    
+        animar();
+      </script>
+</body>
+</html>
